@@ -25,7 +25,7 @@
     },
     "./preview": {
       "types": "./dist/preview.d.ts",
-      "default": "./dist/preview.js"
+      "default": "./dist/esm/preview.js"
     },
     "./preset": "./dist/esm/preset.js",
     "./manager": "./dist/manager.js",
