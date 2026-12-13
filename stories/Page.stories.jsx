@@ -1,21 +1,30 @@
-import React from 'react';
+import { action } from 'storybook/actions'
 
-import { Page } from './Page';
-import * as HeaderStories from './Header.stories';
+import { Page } from './Page'
+import * as HeaderStories from './Header.stories'
 
+/** Hides the version badge by setting the parameter to `null`. */
 export default {
   title: 'Example/Page',
   component: Page,
-};
+  args: {
+    onLogin: action('onLogin'),
+    onLogout: action('onLogout'),
+    onCreateAccount: action('onCreateAccount'),
+  },
+  parameters: {
+    version: null,
+  },
+}
 
-const Template = (args) => <Page {...args} />;
+export const LoggedIn = {
+  args: {
+    ...HeaderStories.LoggedIn.args,
+  },
+}
 
-export const LoggedIn = Template.bind({});
-LoggedIn.args = {
-  ...HeaderStories.LoggedIn.args,
-};
-
-export const LoggedOut = Template.bind({});
-LoggedOut.args = {
-  ...HeaderStories.LoggedOut.args,
-};
+export const LoggedOut = {
+  args: {
+    ...HeaderStories.LoggedOut.args,
+  },
+}
