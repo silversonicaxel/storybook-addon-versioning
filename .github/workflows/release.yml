@@ -17,12 +17,13 @@ jobs:
       - name: Prepare repository
         run: git fetch --unshallow --tags
 
-      # Node 24 ships npm 11, required for Trusted Publishing (npm >= 11.5.1)
+      # Node 24 ships npm 11, required for Trusted Publishing (npm >= 11.5.1).
+      # No `registry-url`: it writes an .npmrc with `${NODE_AUTH_TOKEN}`, which
+      # Yarn 1 refuses to load when the variable is unset. npm authenticates via OIDC.
       - name: Use Node.js 24.x
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
