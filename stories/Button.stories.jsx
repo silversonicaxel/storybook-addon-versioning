@@ -1,49 +1,47 @@
-import React from "react";
-import { Button } from "./Button";
+import { Button } from './Button'
 
+/** Overrides the global version and customises the badge style. */
 export default {
-  title: "Example/Button",
+  title: 'Example/Button',
   component: Button,
   parameters: {
     version: {
-      major: '1',
-      minor: '2', 
-      patch: '3',
+      major: '4',
+      minor: '2',
+      patch: '0',
+      postfix: 'rc3',
       style: {
         color: 'red',
         'font-weight': '900',
-        'font-size': '24px',
+        'font-size': '14px',
       },
     },
-    myAddonParameter: `
-<MyComponent boolProp scalarProp={1} complexProp={{ foo: 1, bar: '2' }}>
-  <SomeOtherComponent funcProp={(a) => a.id} />
-</MyComponent>
-`,
   },
-};
+}
 
-const Template = (args) => <Button {...args} />;
+export const Primary = {
+  args: {
+    primary: true,
+    label: 'Button',
+  },
+}
 
-export const Primary = Template.bind({});
-Primary.args = {
-  primary: true,
-  label: "Button",
-};
+export const Secondary = {
+  args: {
+    label: 'Button',
+  },
+}
 
-export const Secondary = Template.bind({});
-Secondary.args = {
-  label: "Button",
-};
+export const Large = {
+  args: {
+    size: 'large',
+    label: 'Button',
+  },
+}
 
-export const Large = Template.bind({});
-Large.args = {
-  size: "large",
-  label: "Button",
-};
-
-export const Small = Template.bind({});
-Small.args = {
-  size: "small",
-  label: "Button",
-};
+export const Small = {
+  args: {
+    size: 'small',
+    label: 'Button',
+  },
+}

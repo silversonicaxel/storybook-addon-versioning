@@ -4,6 +4,7 @@
   "description": "Add package or component version to the Storybook toolbar",
   "keywords": [
     "storybook-addons",
+    "storybook-addon",
     "storybook-version",
     "toolbar",
     "version",
@@ -18,6 +19,7 @@
     "url": "https://github.com/silversonicaxel"
   },
   "license": "MIT",
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -27,74 +29,73 @@
       "types": "./dist/preview.d.ts",
       "default": "./dist/preview.js"
     },
-    "./preset": "./dist/esm/preset.js",
     "./manager": "./dist/manager.js",
     "./package.json": "./package.json"
   },
-  "scripts": {
-    "clean": "rimraf ./dist",
-    "buildBabel": "concurrently \"yarn buildBabel:cjs\" \"yarn buildBabel:esm\"",
-    "buildBabel:cjs": "babel ./src -d ./dist --extensions \".js,.jsx,.ts,.tsx\"",
-    "buildBabel:esm": "babel ./src -d ./dist/esm --env-name esm --extensions \".js,.jsx,.ts,.tsx\"",
-    "buildTsc": "tsc --declaration --emitDeclarationOnly --outDir ./dist",
-    "prebuild": "yarn clean",
-    "build": "concurrently \"yarn buildBabel\" \"yarn buildTsc\"",
-    "build:watch": "concurrently \"yarn buildBabel:esm -- --watch\" \"yarn buildTsc -- --watch\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "storybook": "storybook dev -p 6006",
-    "start": "concurrently \"yarn build:watch\" \"yarn storybook -- --no-manager-cache --quiet\"",
-    "build-storybook": "storybook build",
-    "prerelease": "zx scripts/prepublish-checks.mjs",
-    "release": "yarn build && auto shipit",
-    "eject-ts": "zx scripts/eject-typescript.mjs"
-  },
-  "devDependencies": {
-    "@babel/cli": "^7.24.8",
-    "@babel/core": "^7.24.9",
-    "@babel/preset-env": "^7.24.8",
-    "@babel/preset-react": "^7.24.7",
-    "@babel/preset-typescript": "^7.24.7",
-    "@storybook/addon-docs": "^10.2.19",
-    "@storybook/cli": "^10.2.19",
-    "@storybook/react-vite": "^10.2.19",
-    "@types/dedent": "^0.7.2",
-    "@types/react": "^18.0.0",
-    "@vitejs/plugin-react": "^4.3.1",
-    "auto": "^11.1.6",
-    "boxen": "^8.0.0",
-    "concurrently": "^8.2.2",
-    "dedent": "^1.5.3",
-    "prettier": "^3.3.3",
-    "prop-types": "^15.8.1",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "rimraf": "^6.0.1",
-    "storybook": "^10.2.19",
-    "typescript": "^5.5.3",
-    "vite": "^5.3.4",
-    "zx": "^8.1.4"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "storybook": "^10.2.19"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    }
-  },
+  "types": "./dist/index.d.ts",
   "files": [
-    "dist",
+    "dist/**/*",
     "README.md",
     "icon.png"
   ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('./dist', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean",
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6006",
+    "start": "concurrently \"npm run build:watch\" \"npm run storybook -- --quiet\"",
+    "build-storybook": "storybook build",
+    "verify": "npm run typecheck && npm test && npm run build && npm run build-storybook -- --quiet",
+    "prerelease": "zx scripts/prepublish-checks.mjs",
+    "release": "npm run verify && auto shipit"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.12.0",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.2.0",
+    "auto": "^11.3.0",
+    "boxen": "^8.0.1",
+    "concurrently": "^9.2.1",
+    "dedent": "^1.7.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.6.2",
+    "prop-types": "^15.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "^11.0.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
+    "zx": "^8.8.5"
+  },
+  "peerDependencies": {
+    "storybook": "^11.0.0"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
+  },
+  "bundler": {
+    "managerEntries": [
+      "src/manager.tsx"
+    ],
+    "previewEntries": [
+      "src/preview.ts",
+      "src/index.ts"
+    ]
   },
   "storybook": {
     "displayName": "Addon Version",
@@ -105,6 +106,6 @@
       "vue",
       "angular"
     ],
-    "icon": "https://raw.githubusercontent.com/silversonicaxel/storybook-addon-versioning/main/icon.png?token=GHSAT0AAAAAABP3W4WMKXQMTM5BH3XXX3MWYPTECQA"
+    "icon": "https://raw.githubusercontent.com/silversonicaxel/storybook-addon-versioning/main/icon.png"
   }
 }
