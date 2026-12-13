@@ -1,3 +1,20 @@
+# v0.2.0 (Sun Dec 13 2026)
+
+#### 🚀 Enhancement
+
+- Drop registry-url from setup-node [#18](https://github.com/silversonicaxel/storybook-addon-versioning/pull/18) (alessandro.rabitti@whiffle.nl)
+- Publish to npm with Trusted Publishing [#18](https://github.com/silversonicaxel/storybook-addon-versioning/pull/18) (alessandro.rabitti@whiffle.nl)
+
+#### 🐛 Bug Fix
+
+- Support Storybook 11 [#17](https://github.com/silversonicaxel/storybook-addon-versioning/pull/17) (alessandro.rabitti@whiffle.nl)
+
+#### Authors: 1
+
+- Alessandro Rabitti (alessandro.rabitti@whiffle.nl)
+
+---
+
 # v0.1.9 (Fri Mar 20 2026)
 
 
