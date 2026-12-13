@@ -107,5 +107,15 @@
       "angular"
     ],
     "icon": "https://raw.githubusercontent.com/silversonicaxel/storybook-addon-versioning/main/icon.png"
+  },
+  "auto": {
+    "plugins": [
+      [
+        "npm",
+        {
+          "setRcToken": false
+        }
+      ]
+    ]
   }
 }

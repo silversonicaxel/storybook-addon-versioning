@@ -6,16 +6,23 @@ jobs:
   release:
     runs-on: ubuntu-latest
     if: "!contains(github.event.head_commit.message, 'ci skip') && !contains(github.event.head_commit.message, 'skip ci')"
+    permissions:
+      contents: write # let `auto shipit` push the version commit and tag, and create the GitHub release
+      issues: write # let `auto shipit` comment on released issues
+      pull-requests: write # let `auto shipit` label and comment on released PRs
+      id-token: write # npm Trusted Publishing (OIDC): no NPM_TOKEN secret needed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Prepare repository
         run: git fetch --unshallow --tags
 
-      - name: Use Node.js 22.x
-        uses: actions/setup-node@v4
+      # Node 24 ships npm 11, required for Trusted Publishing (npm >= 11.5.1)
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22.x
+          node-version: 24.x
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -23,6 +30,5 @@ jobs:
       - name: Create Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           yarn release
